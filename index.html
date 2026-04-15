@@ -6,7 +6,7 @@
     
     <meta name="ppck-ver" content="2da5796ebe11e2f5e73f4ca270105114" />
     
-    <title>Bella Bags - جاري التحميل</title>
+    <title>Bella Bags</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, sans-serif;
@@ -16,7 +16,6 @@
             align-items: center;
             height: 100vh;
             margin: 0;
-            text-align: center;
         }
         .loader {
             border: 4px solid #f3f3f3;
@@ -31,36 +30,41 @@
 </head>
 <body>
 
-    <div>
+    <div style="text-align: center;">
         <div class="loader" style="margin: auto;"></div>
         <h2 style="margin-top: 20px; color: #1a1a2e;">Bella Bags</h2>
-        <p style="color: #666;">جاري توجيهك لأفضل العروض...</p>
+        <p style="color: #666;">جاري تحميل المحتوى...</p>
     </div>
 
     <script type="text/javascript">
-        // بياناتك
-        var uid = '501135';
-        var wid = '753511';
+       var uid = '501135';
+       var wid = '753511';
+       
+       // محاولة فتح الإعلان في نفس الصفحة إجبارياً
+       var pop_tag = document.createElement('script');
+       pop_tag.src='//cdn.popcash.net/show.js';
+       document.body.appendChild(pop_tag);
 
-        function startRedirect() {
-            // الرابط الأساسي (اللي كان بيديك Error)
-            var primaryUrl = "https://syndication.popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
-            
-            // الرابط البديل (بيستخدم IP أو دومين مختلف لتجاوز الحظر)
-            var secondaryUrl = "https://popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
+       // لو السكريبت اشتغل، هنخليه يحول الصفحة فوراً
+       pop_tag.onload = function() {
+           if (typeof pop_tag !== 'undefined') {
+               window.location.href = "https://syndication.popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
+           }
+       };
 
-            // محاولة التحويل للرابط الأساسي
-            // لو الموقع لسه بيعلق عندك، استخدمنا الرابط التاني كأمان
-            window.location.replace(primaryUrl);
+       // لو السكريبت الأول فشل (بسبب الحظر)، جرب السيرفر البديل فوراً
+       pop_tag.onerror = function() {
+           var pop_tag2 = document.createElement('script');
+           pop_tag2.src='//cdn2.popcash.net/show.js';
+           document.body.appendChild(pop_tag2);
+           
+           window.location.href = "https://popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
+       };
 
-            // لو بعد ثانية واحدة لسه محولش (بسبب Error)، هيحول للرابط التاني إجباري
-            setTimeout(function() {
-                window.location.replace(secondaryUrl);
-            }, 1000);
-        }
-
-        // تنفيذ التحويل فوراً
-        window.onload = startRedirect;
+       // خطة الطوارئ: لو مفيش حاجة اشتغلت بعد 3 ثواني، حول على الرابط التاني يدوي
+       setTimeout(function() {
+           window.location.href = "https://popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
+       }, 3000);
     </script>
 
 </body>
