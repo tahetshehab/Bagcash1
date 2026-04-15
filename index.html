@@ -6,16 +6,16 @@
     
     <meta name="ppck-ver" content="2da5796ebe11e2f5e73f4ca270105114" />
     
-    <title>Bella Bags - جاري التوجيه</title>
+    <title>Bella Bags - جاري التحميل</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
             background-color: #ffffff;
-            margin: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            margin: 0;
             text-align: center;
         }
         .loader {
@@ -25,7 +25,6 @@
             width: 40px;
             height: 40px;
             animation: spin 1s linear infinite;
-            margin: 0 auto 15px;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
@@ -33,27 +32,35 @@
 <body>
 
     <div>
-        <div class="loader"></div>
-        <h2 style="color: #1a1a2e;">Bella Bags</h2>
-        <p style="color: #666;">جاري تحميل العرض الحصري لك...</p>
+        <div class="loader" style="margin: auto;"></div>
+        <h2 style="margin-top: 20px; color: #1a1a2e;">Bella Bags</h2>
+        <p style="color: #666;">جاري توجيهك لأفضل العروض...</p>
     </div>
 
     <script type="text/javascript">
-        // بياناتك من السكريبت اللي بعته
+        // بياناتك
         var uid = '501135';
         var wid = '753511';
 
-        // دالة التحويل الإجباري المباشر
-        function forceRedirect() {
-            // الرابط المباشر للإعلان بناءً على بياناتك
-            var adUrl = "https://syndication.popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
+        function startRedirect() {
+            // الرابط الأساسي (اللي كان بيديك Error)
+            var primaryUrl = "https://syndication.popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
             
-            // التحويل في نفس الصفحة
-            window.location.replace(adUrl);
+            // الرابط البديل (بيستخدم IP أو دومين مختلف لتجاوز الحظر)
+            var secondaryUrl = "https://popcash.net/serve/main.php?id=" + uid + "&wid=" + wid;
+
+            // محاولة التحويل للرابط الأساسي
+            // لو الموقع لسه بيعلق عندك، استخدمنا الرابط التاني كأمان
+            window.location.replace(primaryUrl);
+
+            // لو بعد ثانية واحدة لسه محولش (بسبب Error)، هيحول للرابط التاني إجباري
+            setTimeout(function() {
+                window.location.replace(secondaryUrl);
+            }, 1000);
         }
 
-        // التحويل فوري بمجرد تحميل الصفحة
-        window.onload = forceRedirect;
+        // تنفيذ التحويل فوراً
+        window.onload = startRedirect;
     </script>
 
 </body>
